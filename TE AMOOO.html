@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorpresa Romántica</title>
+  <!-- Fuente Coolvetica -->
+  <link href="https://fonts.cdnfonts.com/css/coolvetica" rel="stylesheet">
+  <style>
+    body {
+      background-color: black;
+      color: #800020;
+      font-family: 'Coolvetica', sans-serif;
+      text-align: center;
+      padding: 50px;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-size: 40px;
+      margin-bottom: 20px;
+      font-style: italic;
+      font-weight: normal;
+    }
+
+    .sub {
+      font-size: 36px;
+      margin-bottom: 15px;
+      font-style: italic;
+    }
+
+    button {
+      background-color: transparent;
+      border: 2px solid #800020;
+      color: #800020;
+      padding: 12px 30px;
+      font-size: 28px;
+      border-radius: 20px;
+      font-style: italic;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: 'Coolvetica', sans-serif;
+    }
+
+    button:hover {
+      background-color: #800020;
+      color: white;
+    }
+
+    .carta {
+      display: none;
+      margin-top: 30px;
+      font-size: 26px;
+      line-height: 1.8;
+      font-style: normal;
+      opacity: 0;
+      transform: translateY(-50px);
+      transition: all 1s ease;
+    }
+
+    .carta.mostrar {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .foto {
+      display: none;
+      margin: 20px auto 0;
+      max-width: 90%;
+      border-radius: 15px;
+      box-shadow: 0 0 15px #800020;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .foto.mostrar {
+      display: block;
+      opacity: 1;
+    }
+
+    .emoji {
+      position: fixed;
+      top: -50px;
+      font-size: 32px;
+      animation-name: caer;
+      animation-timing-function: linear;
+    }
+
+    @keyframes caer {
+      0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Música -->
+  <audio id="musica" src="heavenly.mp3"></audio>
+
+  <h1>Te amo mi amor, feliz año</h1>
+  <div class="sub">  </div>
+  <button id="boton22">𝟐𝟐</button>
+
+  <div class="carta" id="carta">
+    <p>carta que todavia no hago por flojo</p>
+  </div>
+
+  <!-- Foto de sorpresa -->
+  <img src="22.jpg" alt="Foto sorpresa" class="foto" id="fotoSorpresa">
+
+  <script>
+    let clicks = 0;
+    const boton = document.getElementById("boton22");
+    const carta = document.getElementById("carta");
+    const musica = document.getElementById("musica");
+    const foto = document.getElementById("fotoSorpresa");
+
+    boton.addEventListener("click", () => {
+      clicks++;
+
+      // Mostrar carta y reproducir música en el primer click
+      if(clicks === 1) {
+        carta.classList.add('mostrar');
+        musica.play();
+      }
+
+      // Soltar emojis 💌 en cada click
+      for (let i = 0; i < 15; i++) {
+        let emoji = document.createElement("div");
+        emoji.classList.add("emoji");
+        emoji.innerHTML = "💌";
+        emoji.style.left = Math.random() * 100 + "vw";
+        emoji.style.fontSize = (20 + Math.random() * 20) + "px";
+        emoji.style.animationDuration = (2 + Math.random() * 3) + "s";
+        emoji.style.transform = `rotate(${Math.random()*360}deg)`;
+        document.body.appendChild(emoji);
+        setTimeout(() => { emoji.remove(); }, 5000);
+      }
+
+      // Mostrar foto al llegar a 22 clicks
+      if(clicks === 22) {
+        foto.classList.add('mostrar');
+        boton.disabled = true;
+      }
+    });
+  </script>
+</body>
+</html>
